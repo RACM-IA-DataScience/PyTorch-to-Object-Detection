@@ -1,0 +1,24 @@
+[project]
+name = "ssd300-object-detection"
+version = "1.0.0"
+description = "Implementación y evaluación de Single Shot MultiBox Detector (SSD300) en PyTorch sobre Pascal VOC 2007+2012 con aplicación interactiva en Marimo."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Roberto Alejandro Chagra Martínez" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0.0",
+    "pillow>=10.0.0",
+    "torch>=2.14.1",
+    "torchvision>=0.29.2",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "anywidget>=0.9.0",
+    "marimo>=0.19,<1",
+    "wigglystuff>=0.4.4,<0.5",
+]

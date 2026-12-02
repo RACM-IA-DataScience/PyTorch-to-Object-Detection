@@ -1,0 +1,30 @@
+---
+references:
+  - "File: app.py"
+---
+flowchart TD
+    A["Run marimo app"] --> B["Import dependencies and configure paths"]
+    B --> C["Show instructions and checkpoint form"]
+    C --> D{"Checkpoint submitted?"}
+    D -->|No| C
+    D -->|Yes| E["Load Detector from checkpoint"]
+    E --> F{"Model loaded?"}
+    F -->|No| G["Show checkpoint load error"]
+    F -->|Yes| H["Show inference controls"]
+    H --> I{"Choose input source"}
+    I -->|Camera| J{"Webcam available and usable?"}
+    J -->|Yes| K["Capture camera image bytes"]
+    J -->|No| L["Show camera warning; choose another source"]
+    L --> I
+    I -->|Upload| M["Read uploaded image bytes"]
+    K --> N{"Image bytes available?"}
+    M --> N
+    N -->|No| O["Wait for an image or capture"]
+    O --> I
+    N -->|Yes| P["Decode image with read_image"]
+    P --> Q{"Image decoded?"}
+    Q -->|No| R["Show image decoding error"]
+    Q -->|Yes| S["Run detector.predict with confidence, NMS, and Top-K"]
+    S --> T{"Inference successful?"}
+    T -->|No| U["Show inference error"]
+    T -->|Yes| V["Display annotated image, detections, and timing"]

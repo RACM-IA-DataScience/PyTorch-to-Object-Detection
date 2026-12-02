@@ -1,0 +1,60 @@
+# ==============================================================================
+# .gitignore — SSD300 Object Detection (PyTorch + Pascal VOC + Marimo)
+# Configurado para evitar archivos >100 MB en GitHub, datasets y cachés locales
+# ==============================================================================
+
+# Entornos virtuales de Python
+.venv/
+.venv-win/
+venv/
+env/
+ENV/
+
+# Cachés de Python, Jupyter y Marimo
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+__marimo__/
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Datasets masivos de Pascal VOC (VOC2007 / VOC2012)
+data/
+
+# Índices JSON locales generados por create_data_lists.py (contienen rutas absolutas de cada máquina)
+TRAIN_images.json
+TRAIN_objects.json
+TEST_images.json
+TEST_objects.json
+
+# Pesos entrenados y checkpoints (>100 MB — límite de archivo de GitHub)
+# Recomendación: distribuir checkpoint_ssd300.pth.tar (210.5 MB) vía GitHub Releases o Google Drive
+*.pth.tar
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.keras
+
+# Archivos comprimidos y respaldos locales
+*.rar
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Salidas temporales de inferencia y logs
+output_detection.jpg
+*.log
+*.tmp
