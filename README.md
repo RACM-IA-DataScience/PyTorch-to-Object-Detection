@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="img/banner.png" alt="RACM — Detección Multiobjeto: SSD300 en PyTorch (Pascal VOC)" width="100%" />
+</p>
+
 # Detección de Objetos Multiobjeto con SSD300 en PyTorch (Pascal VOC)
 
 **Universidad de Guadalajara | Centro Universitario de Guadalajara (CUGDL)**  
